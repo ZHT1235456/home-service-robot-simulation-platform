@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{subcaption}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{multirow}
@@ -115,7 +116,7 @@
 
 表~\ref{tab:asset_division} 总结了研发过程中 ImageGen、Blender 与 Three.js 三者在资产与渲染管线中的职责边界。所有生成的网格与压缩贴图（WebP/GLB）均随单文件 EXE 离线打包，最终用户运行软件时无需安装 Blender，也无需联网调用图像生成服务。
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
   \caption{ImageGen、Blender 与 Three.js 协同资产管线分工}
@@ -143,61 +144,64 @@
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[
-    node distance=0.55cm and 0.65cm,
-    box/.style={rectangle, rounded corners=4pt, draw=#1!75!black, fill=#1!22, line width=0.8pt, align=center, font=\scriptsize, minimum height=0.82cm, inner sep=4pt, blur shadow={shadow blur steps=4, shadow opacity=0.15}},
-    titletag/.style={font=\scriptsize\bfseries, text=#1!85!black},
+    node distance=0.55cm and 0.55cm,
+    box/.style={rectangle, rounded corners=4pt, draw=#1!75!black, fill=#1!20, line width=0.8pt, align=center, font=\scriptsize, minimum height=0.86cm, inner sep=4pt, blur shadow={shadow blur steps=4, shadow opacity=0.14}},
+    sidetag/.style={rectangle, rounded corners=3pt, draw=#1!75!black, fill=#1!85!black, text=white, font=\scriptsize\bfseries, align=center, minimum width=0.52cm, minimum height=1.12cm, inner sep=2pt},
     arr/.style={-{Stealth[length=2.2mm, width=1.6mm]}, line width=0.85pt, draw=#1!80!black},
     darr/.style={-{Stealth[length=2.2mm, width=1.6mm]}, line width=0.8pt, dashed, draw=#1!80!black}
   ]
-    % 离线层
-    \node[box=softpurple, minimum width=2.8cm] (astra) {\textbf{GPT-6.3 Astra}\\协同编排与代码生成};
-    \node[box=rosered, right=0.75cm of astra, minimum width=2.95cm] (imggen) {\textbf{ImageGen 技能}\\概念图 / 宠物贴图 / 31幅挂画};
-    \node[box=warmamber, right=0.75cm of imggen, minimum width=3.15cm] (blender) {\textbf{Blender 5.1 脚本}\\h01.py (25网格) / softgoods.py};
-    \node[box=accentteal, right=0.75cm of blender, minimum width=2.55cm] (assets) {\textbf{离线静态资产}\\GLB / WebP / 量化权重};
+    % 阶段一：离线资产层
+    \node[box=softpurple, minimum width=2.75cm] (astra) {\textbf{GPT-6.3 Astra}\\协同编排与代码生成};
+    \node[box=rosered, right=0.6cm of astra, minimum width=2.95cm] (imggen) {\textbf{ImageGen 技能}\\概念图 / 宠物贴图 / 31幅挂画};
+    \node[box=warmamber, right=0.6cm of imggen, minimum width=3.05cm] (blender) {\textbf{Blender 5.1 脚本}\\h01.py (25网格) / softgoods.py};
+    \node[box=accentteal, right=0.6cm of blender, minimum width=2.55cm] (assets) {\textbf{离线静态资产}\\GLB / WebP / 量化权重};
 
-    % 运行时感知与决策层
-    \node[box=primaryblue, below=1.45cm of astra, minimum width=2.8cm] (nlp) {\textbf{中文意图解析}\\规则 + 8位量化逻辑回归\\(可选 SSH+Ollama)};
-    \node[box=primaryblue, below=1.45cm of imggen, minimum width=2.95cm] (rgbd) {\textbf{RGB-D 视觉感知}\\640$\times$480 彩深图 + 32K LUT\\三维聚类与 6.4cm 校准};
-    \node[box=softpurple, below=1.45cm of blender, minimum width=3.15cm] (gap) {\textbf{Graph as Policy 任务图}\\任务清单调度 + 状态转移\\异常局部回退与人工确认};
-    \node[box=accentteal, below=1.45cm of assets, minimum width=2.55cm] (plan) {\textbf{分层运动规划}\\10cm/5cm A* + 圆弧平滑\\两段解析 IK + 抓握规则};
+    % 阶段二：感知决策层
+    \node[box=primaryblue, below=1.15cm of astra, minimum width=2.75cm] (nlp) {\textbf{中文意图解析}\\规则 + 8位量化逻辑回归\\(可选 SSH+Ollama)};
+    \node[box=primaryblue, below=1.15cm of imggen, minimum width=2.95cm] (rgbd) {\textbf{RGB-D 视觉感知}\\640$\times$480 彩深图 + 32K LUT\\三维聚类与 6.4cm 校准};
+    \node[box=softpurple, below=1.15cm of blender, minimum width=3.05cm] (gap) {\textbf{Graph as Policy 任务图}\\任务清单调度 + 状态转移\\异常局部回退与人工确认};
+    \node[box=accentteal, below=1.15cm of assets, minimum width=2.55cm] (plan) {\textbf{分层运动规划}\\10cm/5cm A* + 圆弧平滑\\两段解析 IK + 抓握规则};
 
-    % 执行与物理层
-    \node[box=warmamber, below=1.45cm of nlp, xshift=0.35cm, minimum width=3.55cm] (clear) {\textbf{全屋零件级避碰检测}\\68,855 空间索引碰撞体\\手臂胶囊 + 持物轨迹试走};
-    \node[box=rosered, right=0.75cm of clear, minimum width=3.65cm] (phys) {\textbf{60 Hz 物理与流体仿真}\\Rapier3D 刚体支撑校验\\99$\times$47 浅水波 / 48层杯腔倾倒};
-    \node[box=accentteal, right=0.75cm of phys, minimum width=3.65cm] (render) {\textbf{Three.js 渲染与 Tauri 2}\\材质合批 / 实时镜面 / 遥控 UI\\Windows 单文件 EXE 封装};
+    % 阶段三：避碰物理渲染层（与阶段二留足 1.75cm 三轨布线走廊）
+    \node[box=warmamber, below=1.75cm of nlp, xshift=0.45cm, minimum width=3.6cm] (clear) {\textbf{全屋零件级避碰检测}\\68,855 空间索引碰撞体\\手臂胶囊 + 持物轨迹试走};
+    \node[box=rosered, right=0.65cm of clear, minimum width=3.65cm] (phys) {\textbf{60 Hz 物理与流体仿真}\\Rapier3D 刚体支撑校验\\99$\times$47 浅水波 / 48层杯腔倾倒};
+    \node[box=accentteal, right=0.65cm of phys, minimum width=3.6cm] (render) {\textbf{Three.js 渲染与 Tauri 2}\\材质合批 / 实时镜面 / 遥控 UI\\Windows 单文件 EXE 封装};
 
-    % 分组背景框（顶部留足标题空间）
+    % 左侧竖排阶段徽标（完全避开顶部/底部箭头通道）
+    \node[sidetag=softpurple, left=0.22cm of astra] (tag1) {离\\线\\资\\产};
+    \node[sidetag=primaryblue, left=0.22cm of nlp, minimum height=1.22cm] (tag2) {感\\知\\决\\策};
+    \node[sidetag=accentteal, left=0.67cm of clear, minimum height=1.22cm] (tag3) {避\\碰\\物\\理};
+
+    % 分组背景框
     \begin{scope}[on background layer]
-      \node[draw=softpurple!55, fill=nodepurple!25, rounded corners=6pt, inner xsep=8pt, inner ysep=11pt, fit=(astra)(imggen)(blender)(assets)] (bg1) {};
-      \node[titletag=softpurple, anchor=north west] at ([xshift=6pt, yshift=-1pt]bg1.north west) {阶段一：离线资产生产与权重训练管线};
-
-      \node[draw=primaryblue!55, fill=nodeblue!25, rounded corners=6pt, inner xsep=8pt, inner ysep=13pt, fit=(nlp)(rgbd)(gap)(plan)] (bg2) {};
-      \node[titletag=primaryblue, anchor=north west] at ([xshift=6pt, yshift=-1pt]bg2.north west) {阶段二：具身感知、任务图决策与运动规划层};
-
-      \node[draw=accentteal!55, fill=nodeteal!22, rounded corners=6pt, inner xsep=8pt, inner ysep=11pt, fit=(clear)(phys)(render)] (bg3) {};
-      \node[titletag=accentteal, anchor=north west] at ([xshift=6pt, yshift=-1pt]bg3.north west) {阶段三：全屋避碰、60 Hz 物理仿真与桌面端呈现层};
+      \node[draw=softpurple!55, fill=nodepurple!22, rounded corners=6pt, inner xsep=6pt, inner ysep=6pt, fit=(tag1)(astra)(imggen)(blender)(assets)] (bg1) {};
+      \node[draw=primaryblue!55, fill=nodeblue!22, rounded corners=6pt, inner xsep=6pt, inner ysep=8pt, fit=(tag2)(nlp)(rgbd)(gap)(plan)] (bg2) {};
+      \node[draw=accentteal!55, fill=nodeteal!20, rounded corners=6pt, inner xsep=6pt, inner ysep=6pt, fit=(tag3)(clear)(phys)(render)] (bg3) {};
     \end{scope}
 
-    % 连接箭头（全部避开文字框）
+    % 阶段一内部及下发
     \draw[arr=softpurple] (astra) -- (imggen);
     \draw[arr=rosered] (imggen) -- (blender);
     \draw[arr=warmamber] (blender) -- (assets);
-    \draw[darr=accentteal] (assets.south) -- (plan.north);
-    \draw[darr=accentteal] (assets.east) -- ++(0.32,0) |- (render.east);
+    \draw[darr=accentteal] (assets.south) -- node[right, font=\tiny, text=accentteal!90!black]{模型/权重} (plan.north);
+    \draw[darr=accentteal] (assets.east) -- ++(0.38,0) |- (render.east);
 
-    % 意图解析从上方绕过视觉框进入任务图
-    \draw[arr=primaryblue] (nlp.north) -- ++(0,0.22) -| (gap.north west);
+    % 阶段二内部：意图解析沿阶段一二之间空白走廊绕过视觉框进入任务图
+    \draw[arr=primaryblue] (nlp.north) -- ++(0,0.42) -| node[pos=0.28, above, font=\tiny, text=primaryblue!90!black]{结构化任务指令} (gap.north);
     \draw[arr=primaryblue] (rgbd) -- (gap);
     \draw[arr=softpurple] (gap) -- (plan);
 
-    % 规划下发到避碰与物理
-    \draw[arr=accentteal] (plan.south) -- ++(0,-0.42) -| ([xshift=-0.5cm]clear.north);
+    % 阶段二与阶段三之间：三条互不重叠的水平布线轨
+    % 轨 1（最上，-0.38cm）：规划 -> 避碰检测
+    \draw[arr=accentteal] (plan.south) -- ++(0,-0.38) -| node[pos=0.25, above, font=\tiny, text=accentteal!90!black]{路径与关节轨迹下发} ([xshift=-0.85cm]clear.north);
+    % 轨 2（居中，-0.84cm）：避碰干涉 -> 任务图重规划
+    \draw[darr=warmamber] ([xshift=0.75cm]clear.north) -- ++(0,0.84) -| node[pos=0.26, above, font=\tiny, text=warmamber!90!black]{干涉重规划} (gap.south);
+    % 轨 3（最下，-0.42cm 上方）：物理状态 -> RGB-D 闭环反馈
+    \draw[darr=rosered] (phys.north) -- ++(0,0.42) -| node[pos=0.25, below, font=\tiny, text=rosered!90!black]{接触 / 水位 / 障碍闭环反馈} (rgbd.south);
+
+    % 阶段三内部
     \draw[arr=warmamber] (clear) -- (phys);
     \draw[arr=rosered] (phys) -- (render);
-
-    % 闭环反馈（分层布线避免交叉文字）
-    \draw[darr=rosered] (phys.north) -- ++(0,0.48) -| node[pos=0.25, above, font=\tiny, text=rosered!85!black]{接触/水位/障碍闭环反馈} (rgbd.south);
-    \draw[darr=warmamber] ([xshift=0.5cm]clear.north) -- ++(0,0.25) -| node[pos=0.72, above, font=\tiny, text=warmamber!85!black]{干涉重规划} (gap.south);
   \end{tikzpicture}
   \vspace{-0.3em}
   \caption{家庭服务机器人仿真平台总体技术架构与多模态协同闭环流程图}
@@ -206,16 +210,16 @@
 
 在场景架构上，平台内置四套独立建模且支持存档隔离的住宅：I 号木作横厅公寓（$14.0\times 10.0\text{ m}$）、II 号弧形沙发水岸公寓（$12.4\times 10.0\text{ m}$）、III 号中央采光庭大平层（$16.8\times 10.0\text{ m}$）以及 IV 号双层挑空独立别墅（首层 $19.0\times 10.0\text{ m}$，另配二层书廊茶室、泳池露台与玻璃升降梯）。为兼顾画面精致度与实时帧率，静态家具采用「\textbf{渲染-碰撞双表示}」策略：\texttt{form.ts} 将材质相同的静态几何体合并以大幅削减 WebGL Draw Call，而 \texttt{part-shapes.ts} 则完整保留每一件门板、拉手与台面构件的精确包围体及局部坐标系，供避碰模块细粒度查询。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{subfigure}[b]{0.55\textwidth}
     \centering
-    \includegraphics[height=4.4cm]{四宅客厅-2.5.jpg}
+    \includegraphics[height=4.2cm]{四宅客厅-2.5.jpg}
     \caption{四套住宅客厅空间与光照材质对比}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.42\textwidth}
     \centering
-    \includegraphics[height=4.4cm]{住宅选择-2.5.jpg}
+    \includegraphics[height=4.2cm]{住宅选择-2.5.jpg}
     \caption{平面图总览与住宅快速切换界面}
   \end{subfigure}
   \vspace{-0.3em}
@@ -247,10 +251,10 @@
     \node[st=primaryblue, right=of rel] (chk) {check\\支撑验收};
     \node[st=green!60!black, right=of chk] (done) {done\\任务完成};
 
-    % 异常与人工协同节点
-    \node[warn, below=0.85cm of conf] (retry) {重试超限？};
-    \node[st=rosered, right=1.1cm of retry, minimum width=2.4cm] (ask) {ask\_user\\挂起等待用户协助};
-    \node[st=softpurple, left=1.0cm of retry, minimum width=2.3cm] (replan) {换落点 / 抬肘\\局部重规划};
+    % 下方异常与人工协同节点（零交叉布局）
+    \node[st=softpurple, below=0.95cm of pick, minimum width=2.25cm] (replan) {换落点 / 抬肘\\局部重规划};
+    \node[warn, right=0.65cm of replan] (retry) {重试超限？};
+    \node[st=rosered, right=0.75cm of retry, minimum width=2.35cm] (ask) {ask\_user\\挂起等待用户协助};
 
     % 主链路
     \draw[arr=primaryblue] (find) -- (app);
@@ -261,18 +265,18 @@
     \draw[arr=warmamber] (rel) -- (chk);
     \draw[arr=green!60!black] (chk) -- (done);
 
-    % 局部回退边（上方分层，避免文字重叠）
+    % 局部回退边（上方双层分轨，互不重叠）
     \draw[arr=rosered] (conf.north) -- ++(0,0.36) -| node[pos=0.25, above, font=\tiny, text=rosered]{物体被移走} (find.north);
-    \draw[arr=warmamber] (pick.north) -- ++(0,0.36) -| node[pos=0.25, above, font=\tiny, text=warmamber!90!black]{抓取滑脱/未对齐} ([xshift=0.25cm]conf.north);
-    \draw[arr=primaryblue] (chk.north) -- ++(0,0.78) -| node[pos=0.22, above, font=\tiny, text=primaryblue]{未放稳/仍在移动} ([xshift=0.35cm]find.north);
+    \draw[arr=warmamber] (pick.north) -- ++(0,0.36) -| node[pos=0.25, above, font=\tiny, text=warmamber!90!black]{抓取滑脱/未对齐} ([xshift=0.35cm]conf.north);
+    \draw[arr=primaryblue] (chk.north) -- ++(0,0.82) -| node[pos=0.25, above, font=\tiny, text=primaryblue]{未放稳/仍在移动} ([xshift=0.35cm]find.north);
 
-    % 避碰与异常处理边（下方）
-    \draw[arr=softpurple] (pick.south) -- ++(0,-0.32) -| (replan.north);
-    \draw[arr=softpurple] (rel.south) -- ++(0,-0.32) -| node[pos=0.25, below, font=\tiny, text=softpurple]{高瓶挡手 / 层板被占} (replan.north east);
+    % 避碰与异常处理边（下方零交叉）
+    \draw[arr=softpurple] (pick.south) -- (replan.north);
+    \draw[arr=softpurple] (rel.south) -- ++(0,-0.42) -| node[pos=0.25, above, font=\tiny, text=softpurple]{高瓶挡手 / 层板被占} ([xshift=0.55cm]replan.north);
     \draw[arr=softpurple] (replan.east) -- (retry.west);
     \draw[arr=rosered] (retry.east) -- node[above, font=\tiny, text=rosered]{是} (ask.west);
-    \draw[arr=accentteal] (retry.north) -- node[right, font=\tiny, text=accentteal]{否（恢复）} (conf.south);
-    \draw[arr=green!60!black] (ask.east) -| node[pos=0.25, below, font=\tiny, text=green!50!black]{用户挪障后点「重新检查」} (rel.south east);
+    \draw[arr=accentteal] (retry.south) -- ++(0,-0.34) -| node[pos=0.25, below, font=\tiny, text=accentteal]{否（局部恢复重核）} (conf.south);
+    \draw[arr=green!60!black] (ask.north) -- ++(0,0.30) -| node[pos=0.12, right, font=\tiny, text=green!50!black]{用户挪障后点「重新检查」} ([xshift=0.35cm]rel.south);
   \end{tikzpicture}
   \vspace{-0.3em}
   \caption{Graph as Policy 搬运任务状态转移与局部异常恢复彩色流程图}
@@ -309,26 +313,26 @@
 
 自 v2.0 至 v2.14.0，平台经历了十余个版本的持续迭代，逐步拓展了精细双臂操控、家居设备联动、宠物照护与书房桌面交互。图~\ref{fig:manipulation} 展示了双臂在饮水机精准水平送杯接取橙汁、水槽倾倒与水流冲洗、拥挤茶几主动避开小熊玩具改选落点以及双手托底搬运半杯咖啡的实机效果。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[height=4.3cm]{Ⅰ-饮水机接水-2.13.1.jpg}
+    \includegraphics[height=3.95cm]{Ⅰ-饮水机接水-2.13.1.jpg}
     \caption{饮水机精准对位与水平进杯接取橙汁（v2.13.1）}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[height=4.3cm]{Ⅰ-水槽冲洗-2.14.jpg}
+    \includegraphics[height=3.95cm]{Ⅰ-水槽冲洗-2.14.jpg}
     \caption{厨房水槽倾倒剩饮与随行杯冲洗（v2.14.0）}
-  \end{subfigure}\\[0.5em]
+  \end{subfigure}\\[0.45em]
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[height=4.3cm]{Ⅰ-避开小熊换落点-2.13.jpg}
+    \includegraphics[height=3.95cm]{Ⅰ-避开小熊换落点-2.13.jpg}
     \caption{桌面拥挤时主动避开小熊并改选落点（v2.13.0）}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[height=4.3cm]{Ⅰ-托底-半杯咖啡-2.8.jpg}
+    \includegraphics[height=3.95cm]{Ⅰ-托底-半杯咖啡-2.8.jpg}
     \caption{杯把入环握持与副手托底搬运半杯咖啡（v2.8.0）}
   \end{subfigure}
   \vspace{-0.3em}
@@ -338,26 +342,26 @@
 
 图~\ref{fig:home_care} 进一步呈现了生活化场景与物理细节：由 Blender 脚本生成的卧室被褥在整理后平整舒展；IV 号主卫浴缸实时渲染浅水波波纹与焦散；家庭照护面板（按 \texttt{6} 唤出）可监控橘猫饮水站余量、触发自动补水及启用儿童防护降速（速度上限由 $1.28\text{ m/s}$ 降至 $0.66\text{ m/s}$）；点击书房显示器或按 \texttt{P} 则可进入完全本地绘制的可交互 Windows 11 风格桌面，并借助深度过滤避免桌面壁纸干扰 RGB-D 物体识别。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Ⅰ-主卧整理后-2.9.jpg}
+    \includegraphics[height=3.95cm]{Ⅰ-主卧整理后-2.9.jpg}
     \caption{Blender 织物与主卧床铺整理完成效果（v2.9.0）}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Ⅳ-浴缸水景-2.6.jpg}
+    \includegraphics[height=3.95cm]{Ⅳ-浴缸水景-2.6.jpg}
     \caption{IV 号主卫浴缸浅水波波纹与折射焦散（v2.6.0）}
-  \end{subfigure}\\[0.5em]
+  \end{subfigure}\\[0.45em]
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{橘猫-饮水站.png}
+    \includegraphics[height=3.95cm]{橘猫-饮水站.png}
     \caption{家庭照护面板与橘猫自动饮水站交互}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Ⅰ-Windows11-2.8.jpg}
+    \includegraphics[height=3.95cm]{Ⅰ-Windows11-2.8.jpg}
     \caption{书房本地渲染可交互 Windows 11 桌面（v2.8.0）}
   \end{subfigure}
   \vspace{-0.3em}
@@ -367,16 +371,16 @@
 
 此外，图~\ref{fig:gallery_queue} 展示了通过 ImageGen 生成并按宅加载的 31 幅挂画全览，以及 v2.12.0 引入的动态任务清单界面——支持在等待「饭后整理餐桌」期间插入「把书放到书架上」优先执行，放稳后再无缝回到等待队列。
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[height=4.3cm]{画作总览-2.2.jpg}
+    \includegraphics[height=4.0cm]{画作总览-2.2.jpg}
     \caption{ImageGen 生成的四套住宅 31 幅挂画总览}
   \end{subfigure}\hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[height=4.3cm]{Ⅰ-调整任务清单-2.12.jpg}
+    \includegraphics[height=4.0cm]{Ⅰ-调整任务清单-2.12.jpg}
     \caption{任务执行中动态追加与优先插队调度界面}
   \end{subfigure}
   \vspace{-0.3em}
@@ -385,11 +389,12 @@
 \end{figure}
 
 % ==================== 第 5 节 ====================
+\FloatBarrier
 \section{自动化验收体系与开发总结}
 
 为避免在多户型、多任务持续迭代中引入隐蔽回归，项目配套构建了基于本机 Chrome 与 Playwright 的端到端自动化测试矩阵（\texttt{tools/} 目录下包含全组合矩阵、零件探针、拥挤避碰、饮水机接水、洗杯、任务清单与 30 分钟长时浸泡脚本）。在 v2.14.0 发布前，平台以 $1/60\text{ s}$ 仿真步长完成了覆盖四套住宅的 256 组（8 物品 $\times$ 8 落点 $\times$ 4 住宅）全排列取放、36 组拥挤避碰、32 组饮水机接水与 32 组倒饮/冲洗测试，核心量化结果见表~\ref{tab:acceptance}。
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \small
   \caption{v2.14.0 四套住宅全屋零件碰撞体覆盖与自动化验收统计}
