@@ -1,0 +1,33 @@
+{
+  "name": "oriel-home",
+  "private": true,
+  "version": "2.14.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "app": "npm run build && cargo build --release --manifest-path src-tauri/Cargo.toml && node tools/publish.mjs",
+    "test": "node tools/smoke.mjs",
+    "test:regression": "node tools/regression.mjs",
+    "test:everyday": "node tools/everyday.mjs",
+    "test:queue": "node tools/queue-check.mjs && node tools/queue-ui.mjs",
+    "test:clearance": "node tools/clearance-check.mjs",
+    "test:matrix": "node tools/house-matrix.mjs",
+    "test:home": "node tools/home-parts-check.mjs",
+    "test:cup": "node tools/cup-check.mjs",
+    "test:dispenser": "node tools/drink-check.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "@tauri-apps/api": "2.11.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "playwright-core": "1.65.2",
+    "prettier": "^3.6.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

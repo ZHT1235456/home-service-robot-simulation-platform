@@ -1,0 +1,218 @@
+.action-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35em;
+}
+.action-name #action-count {
+  font-size: 0.8em;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#action-count:empty {
+  display: none;
+}
+#dock[data-mode='busy'] .task-display .readout strong {
+  letter-spacing: 0;
+  font-size: 0.98em;
+}
+#dock[data-mode='busy'] .controls {
+  flex-basis: 20.8em;
+  gap: 0.5em;
+}
+#dock[data-mode='busy'] #utilities {
+  display: none;
+}
+#dock[data-mode='busy'] #extension {
+  max-height: calc(100dvh - 14em);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#dock[data-mode='busy']:has(#response:not([hidden])) #extension {
+  max-height: calc(100dvh - 22em);
+}
+#agenda {
+  padding-bottom: 0.65em;
+}
+.agenda-top,
+.agenda-row,
+.agenda-buttons,
+#agenda-review,
+#agenda-review > div {
+  display: flex;
+  align-items: center;
+}
+.agenda-top {
+  padding: 0 0.15em 0.56em;
+  gap: 0.75em;
+}
+.agenda-top strong {
+  font-size: 1.08em;
+}
+#agenda-count {
+  font-size: 0.78em;
+  color: #755239;
+  background: #f0dfc7;
+  border-radius: 1em;
+  padding: 0.25em 0.75em;
+  font-variant-numeric: tabular-nums;
+}
+#agenda button {
+  min-height: 2.1em;
+  padding: 0 0.58em;
+  font-size: 0.88em;
+  border-radius: 0.72em;
+  color: #714528;
+}
+#agenda .agenda-top button {
+  margin-left: auto;
+}
+#agenda-rows {
+  display: grid;
+  gap: 0.28em;
+  max-height: min(15.5em, 31vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #be9c7b transparent;
+}
+.agenda-row {
+  gap: 0.65em;
+  padding: 0.45em 0.64em;
+  min-height: 3.18em;
+  background: #fffbf4e6;
+  border: 1px solid #d7bca15c;
+  border-radius: 0.9em;
+}
+.agenda-row.current,
+.agenda-row.waiting {
+  background: linear-gradient(118deg, #78472e, #56321f);
+  color: #fff8e7;
+  border-color: #6b4028;
+}
+.agenda-row > i {
+  display: grid;
+  place-items: center;
+  background: #ecd8bd;
+  color: #72442e;
+  border-radius: 50%;
+  font-size: 0.84em;
+  font-weight: 700;
+  font-style: normal;
+  width: 1.88em;
+  height: 1.88em;
+}
+.agenda-row.current > i,
+.agenda-row.waiting > i {
+  background: #ffc98a;
+  color: #632e14;
+}
+.agenda-row > span {
+  display: grid;
+  gap: 0.13em;
+  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+}
+.agenda-row small {
+  font-size: 0.74em;
+  color: #965229;
+}
+.agenda-row.waiting small,
+.agenda-row.current small {
+  color: #ffdda5;
+}
+.agenda-row b {
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+.agenda-buttons {
+  gap: 0.32em;
+}
+#agenda .agenda-buttons button {
+  background: #f3e6d5;
+  min-width: 2.22em;
+  min-height: 2.22em;
+}
+#agenda button[data-do^='job-first'] {
+  color: #9b4318;
+  background: #f7dfc2;
+  font-weight: 650;
+}
+#agenda button[data-do^='job-up'] svg {
+  transform: rotate(180deg);
+}
+#agenda button:enabled:hover {
+  background: #e9c69e;
+  color: #432311;
+}
+#agenda button:disabled {
+  opacity: 0.35;
+}
+.agenda-tip {
+  font-size: 0.8em;
+  color: #755239;
+  padding: 0.68em 0.3em 0;
+  line-height: 1.35;
+}
+#agenda-review {
+  gap: 0.6em;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.6em 0.6em;
+  margin-top: 0.6em;
+  background: #fff9f0;
+  border-radius: 0.9em;
+}
+#agenda-review > span {
+  font-size: 0.88em;
+  line-height: 1.55;
+  flex: 1 1 12em;
+}
+#agenda-review > div {
+  gap: 0.4em;
+}
+#agenda #agenda-review button {
+  background: #efdec9;
+  min-height: 2.6em;
+  font-weight: 650;
+}
+#agenda #agenda-review button:enabled:hover {
+  background: #deb789;
+}
+#agenda #agenda-review button.selected {
+  background: #b45926;
+  color: white;
+}
+#agenda #agenda-review button.selected:hover {
+  background: #92350c;
+}
+#dock[data-mode='busy'] .key[data-do='agenda'] svg {
+  color: #a45128;
+}
+@media (max-width: 545px) {
+  #dock[data-mode='busy'] .controls {
+    flex-basis: 16em;
+    gap: 0.26em;
+  }
+  #dock[data-mode='busy'] .task-display {
+    min-width: 0;
+  }
+  .agenda-buttons {
+    gap: 0.16em;
+  }
+  #agenda .agenda-buttons button {
+    padding: 0 0.33em;
+  }
+  #agenda-rows {
+    max-height: 11em;
+  }
+}
+@media (max-height: 640px) {
+  #agenda-rows {
+    max-height: 9em;
+  }
+  #dock[data-mode='busy']:has(#response:not([hidden])) #agenda-rows {
+    max-height: 6.6em;
+  }
+}

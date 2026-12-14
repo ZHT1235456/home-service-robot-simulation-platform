@@ -1,0 +1,133 @@
+.drink-menu {
+  width: min(326px, 78vw);
+}
+.drink-heading,
+.drink-line,
+.drink-line span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drink-heading {
+  margin-bottom: 7px;
+}
+.drink-heading h2 {
+  padding-bottom: 7px;
+}
+.panel .drink-heading button {
+  width: 36px;
+  min-height: 36px;
+  justify-content: center;
+  padding: 4px;
+}
+.panel .drink-menu .item-modes button {
+  font-size: 13px;
+}
+.drink-menu .grid {
+  gap: 8px;
+  margin-top: 3px;
+}
+.panel .drink-pick {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 80px;
+  background: linear-gradient(140deg, #fffefa, #fbf2e6);
+  border: 1px solid #b47d4638;
+  box-shadow: 0 2px 1px #7d512216;
+  color: #56311f;
+  padding: 10px;
+}
+.panel .drink-pick svg {
+  flex-shrink: 0;
+}
+.panel .drink-pick b {
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+}
+.panel .drink-pick small {
+  display: block;
+  margin: 4px 0 0;
+  font-family: inherit;
+  color: #805638;
+}
+.panel .drink-pick:hover,
+.panel .drink-pick:focus-visible {
+  border-color: #c58345;
+  background: #fff1da;
+  color: #58280a;
+  box-shadow: inset 0 0 0 1px #d49551;
+}
+.drink-line {
+  font-size: 13px;
+  color: #66432d;
+  margin: 15px 9px 8px;
+  gap: 8px;
+}
+.drink-line span {
+  gap: 6px;
+}
+.drink-line small {
+  font-size: 12px;
+}
+.panel .drink-menu .drink-done {
+  font-size: 13px;
+  border: 1px solid #bb885e45;
+  justify-content: center;
+  background: #fff9ed;
+  min-height: 34px;
+  padding: 6px;
+  color: #833f11;
+}
+.panel .drink-menu .drink-done:hover {
+  background: #ffebcf;
+}
+.panel .drink-look {
+  font-size: 14px;
+}
+@media (max-width: 410px) {
+  .panel .drink-pick {
+    padding: 7px;
+    gap: 4px;
+  }
+  .drink-pick svg {
+    width: 37px;
+  }
+  .panel .drink-menu .item-modes button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 630px) {
+  .panel .drink-pick {
+    min-height: 59px;
+    padding: 5px;
+  }
+  .drink-heading {
+    margin: 0;
+  }
+  .panel .drink-menu p {
+    display: none;
+  }
+}
+.panel .cup-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.panel .cup-actions .drink-done {
+  flex: 1;
+  white-space: nowrap;
+  width: auto;
+}
+.panel .cup-actions .drink-done:last-child {
+  background: #f3e0be;
+  color: #573a1f;
+  border-color: #c8a77d;
+}
+.panel .cup-actions .drink-done:is(:hover, :focus-visible) {
+  background: #ffebcf;
+  color: #633509;
+  box-shadow: inset 0 0 0 1px #b9753d;
+}
